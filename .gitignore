@@ -1,0 +1,6 @@
+paper/_body.*
+PAPER.src.md
+verify_output.txt
+site/
+assets/_preview_green_on_black.png
+__pycache__/
