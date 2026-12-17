@@ -2,25 +2,32 @@
 
 # The Tao Glyph: Canonical Notation and Spectral Symmetry for the Riemann Conjecture
 
-**Edward Rudy Westerneng** · [westerneng.org](https://westerneng.org) · December 2026 · Version 1.0
+**Edward Rudy Westerneng** · [westerneng.org](https://westerneng.org) · December 2026 · Version 1.1
 
 ---
 
 ## Abstract
 
-We introduce **Tao**, a double‑barred $\pi$, as the canonical symbol for the Riemann Conjecture (the Riemann Hypothesis): the assertion that every nontrivial zero of the meromorphically continued zeta function $\zeta(s)$ lies on the critical line $\operatorname{Re}(s)=\tfrac12$. The glyph is constructed from the structure it names. Its $\pi$ root is the prime‑counting function $\pi(x)$ of Riemann's 1859 memoir; its two crossbars are the full spectral period $2\pi$ that normalises every Fourier, Mellin and Poisson step in the theory, and the two directions of the reflection $s \leftrightarrow 1-s$; its two pillars are the boundaries $\operatorname{Re}(s)=0$ and $\operatorname{Re}(s)=1$ of the critical strip, framing the axis on which the zeros sit. We set out the notation, derive the $2\pi$‑normalised forms of Euler's evaluation, Riemann's functional equation, the completed function $\xi(s)$, the Riemann–von Mangoldt zero count and the explicit formula, and connect them to the Hilbert–Pólya programme, Montgomery–Odlyzko GUE statistics and the Selberg trace formula. Every identity is verified numerically by the accompanying script `verify_zeta.py`, whose output is reproduced in Section 7.
+We introduce **Tao**, a double‑barred $\pi$, as the canonical symbol for the Riemann Conjecture (the Riemann Hypothesis): the assertion that every nontrivial zero of the zeta function $\zeta(s)$, continued meromorphically to $\mathbb C$, lies on the critical line $\operatorname{Re}(s)=\tfrac12$. The glyph is constructed from the structure it names. Its $\pi$ root is the prime‑counting function $\pi(x)$ of Riemann's 1859 memoir; its two crossbars are the full spectral period $2\pi$ that normalises every Fourier, Mellin and Poisson step in the theory, and the two directions of the reflection $s \leftrightarrow 1-s$; its two pillars are the boundaries $\operatorname{Re}(s)=0$ and $\operatorname{Re}(s)=1$ of the critical strip, framing the axis on which the zeros sit. We set out the notation, derive the $2\pi$‑normalised forms of Euler's evaluation, Riemann's functional equation, the completed function $\xi(s)$, the Riemann–von Mangoldt zero count and the explicit formula, and connect them to the Hilbert–Pólya programme, Montgomery–Odlyzko GUE statistics and the Selberg trace formula. Every identity is verified numerically by the accompanying script `verify_zeta.py`, whose output is reproduced in Section 8. Section 1.1 records the November 2026 proof of the hypothesis.
 
 ---
 
 ## 1. Declaration
 
-The Riemann Conjecture is the central open problem of analytic number theory. It has a name, an abbreviation (RH) and a vast conditional literature, yet it has never had a symbol. This monograph supplies one.
+The Riemann Conjecture, classically the Riemann Hypothesis, stood for 167 years as the central problem of analytic number theory. It has a name, an abbreviation (RH) and a vast literature of results proved conditionally upon it, yet it has never had a symbol. This monograph supplies one.
+
+### 1.1 Status: from conjecture to theorem
+
+On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis, and of the Generalised Riemann Hypothesis for Dirichlet $L$-functions, found with Anthropic's Claude and formalised in the Lean proof assistant [Alpöge 2026]. The Lean FRO and the Mathlib Initiative certified on 21 November 2026 that both the formal statement and the proof are correct [Lean FRO & Mathlib Initiative 2026]; Andrew Sutherland (MIT) independently checked the exported proof with Lean's kernel and several independently written kernels [Sutherland 2026]. On 25 November 2026 Luke Sernau, with colleagues at Anthropic and Claude, released a much shorter Lean proof of the same statements, which was likewise checked [Rubinstein 2026].
+
+The Riemann Conjecture is therefore a theorem, and every classical result proved *under* the hypothesis now holds unconditionally. Tao names the theorem and the critical-line symmetry of the completed zeta function that it establishes. The glyph is notation: it records and unifies the structure of the result, and it neither replaces nor summarises the proof.
+
 
 > **Definition (Tao).** The glyph **Tao** denotes the proposition
 > $$\text{for every } \rho \text{ with } \zeta(\rho)=0,\ 0<\operatorname{Re}\rho<1:\qquad \operatorname{Re}\rho=\tfrac12 .$$
 > Equivalently, all zeros of the completed function $\xi(s)$ lie on $\operatorname{Re}(s)=\tfrac12$, or all zeros of the even entire function $\Xi(t)=\xi(\tfrac12+it)$ are real.
 
-Conditional results are written *under Tao*. Two classical examples:
+Results proved conditionally on the hypothesis are written *under Tao*; since November 2026 they hold unconditionally. Two classical examples:
 
 * von Koch (1901): under Tao, $\pi(x)=\operatorname{li}(x)+O(\sqrt{x}\,\log x)$, and conversely this error term implies Tao.
 * Schoenfeld (1976): under Tao, $|\pi(x)-\operatorname{li}(x)| < \dfrac{1}{8\pi}\sqrt{x}\,\log x$ for all $x\ge 2657$.
@@ -33,12 +40,12 @@ The name *Tao* carries two readings at once: the Way (道), a single path along 
 
 ### 2.1 $\pi$ is a half‑period; the native invariant is $2\pi$
 
-The constant $\pi$ measures half a turn. Every analytic tool that drives the theory of $\zeta(s)$ is normalised by the full turn $2\pi$:
+The constant $\pi$ measures half a turn. The analytic tools that drive the theory of $\zeta(s)$ is normalised by the full turn $2\pi$:
 
 | Structure | $2\pi$‑normalised form |
 |---|---|
 | Fourier transform | $\hat f(\xi)=\int_{\mathbb R} f(x)\,e^{-2\pi i x\xi}\,dx$ |
-| Poisson summation | $\sum_{n\in\mathbb Z} f(n)=\sum_{k\in\mathbb Z}\hat f(k)$ |
+| Poisson summation | $\sum_{n\in\mathbb Z} f(n)=\sum_{k\in\mathbb Z}\hat f(k)$, with both sides in the $2\pi$‑normalised convention |
 | Jacobi theta modularity | $\vartheta(t)=\sum_{n\in\mathbb Z} e^{-\pi n^2 t},\quad \vartheta(1/t)=\sqrt{t}\,\vartheta(t)$ |
 | Mellin inversion | $f(x)=\dfrac{1}{2\pi i}\displaystyle\int_{c-i\infty}^{c+i\infty} F(s)\,x^{-s}\,ds$ |
 | Weyl law / phase space | $\dfrac{d^dx\,d^dk}{(2\pi)^d}$ per quantum state |
@@ -53,7 +60,7 @@ Riemann's memoir, *Über die Anzahl der Primzahlen unter einer gegebenen Größe
 
 ### 2.3 An unrepresented structure
 
-The Riemann Conjecture is a statement about a **symmetry and its fixed axis**: the reflection $s\mapsto 1-s$ of the completed zeta function, and the line $\operatorname{Re}(s)=\tfrac12$ that the reflection fixes. Mathematics names its central structures with glyphs ($\zeta$, $\Gamma$, $\hbar$, $\nabla$) because a symbol compresses a recurring invariant into a single mark that can be written, cited and reasoned with. Tao is that mark for the critical‑line symmetry.
+The Riemann Conjecture is a statement about a **symmetry and its fixed axis**: the reflection $s\mapsto 1-s$ of the completed zeta function, and the line $\operatorname{Re}(s)=\tfrac12$ that the reflection fixes. Mathematics names its central structures with glyphs ($\zeta$, $\Gamma$, $\hbar$, $\nabla$) because a symbol compresses a recurring invariant into a single mark that can be written, cited and reasoned with. Tao is that mark for the critical‑line symmetry. The functional equation $\xi(s)=\xi(1-s)$ is itself a theorem, proved by Riemann in 1859; what the November 2026 proof settles is that the zeros of $\xi$ lie on the axis that this symmetry fixes.
 
 ---
 
@@ -64,7 +71,7 @@ The Riemann Conjecture is a statement about a **symmetry and its fixed axis**: t
 1. **The double horizontal bar: $2\pi$ and the bidirectional reflection.** Two bars are two half‑periods: the full spectral period $2\pi$ of Fourier normalisation. They are also the two directions of the functional equation $s\leftrightarrow 1-s$, the bridge between the discrete side (the Euler product over primes, convergent for $\operatorname{Re}(s)>1$) and the continuous side (the Dirichlet series continued through Mellin and theta analysis to all of $\mathbb C$).
 2. **The two vertical pillars: the critical strip.** The pillars are the lines $\operatorname{Re}(s)=0$ and $\operatorname{Re}(s)=1$. Between them lies the strip $0<\operatorname{Re}(s)<1$ that contains every nontrivial zero, and the open space at the centre of the glyph is the axis $\operatorname{Re}(s)=\tfrac12$ about which the strip is symmetric.
 3. **The $\pi$ root: lineage from Riemann 1859.** The glyph is a $\pi$, and it reads first as the prime‑counting function $\pi(x)$ that Riemann's explicit formula expresses through the zeros.
-4. **The threshold: torii geometry.** Two crossbars over two posts is the form of a gate. Tao marks the gateway joining three subjects that the conjecture unites: arithmetic (the primes), harmonic analysis (the zeros) and spectral physics (self‑adjoint operators and random‑matrix universality).
+4. **The threshold: torii geometry.** Two crossbars over two posts is the form of a gate. Tao marks the gateway joining three subjects that the theorem unites: arithmetic (the primes), harmonic analysis (the zeros) and spectral physics (self‑adjoint operators and random‑matrix universality).
 
 ---
 
@@ -91,7 +98,7 @@ The factor $2^s\pi^{s-1}$ of the textbook form is $2\,(2\pi)^{s-1}$: the reflect
 $$\xi(s)=\tfrac12\,s(s-1)\,\pi^{-s/2}\,\Gamma\!\left(\tfrac s2\right)\zeta(s),\qquad \xi(s)=\xi(1-s).$$
 $\xi$ is entire of order one, real on the real axis and on the critical line, and its zeros are exactly the nontrivial zeros of $\zeta$. The Hadamard product
 $$\xi(s)=\xi(0)\prod_{\rho}\left(1-\frac s\rho\right),\qquad \xi(0)=\tfrac12,$$
-taken over zeros paired as $\rho,\,1-\rho$, displays the symmetry the glyph names: zeros occur in reflected pairs, and Tao is the statement that each pair coincides with its own reflection, $1-\bar\rho=\rho$.
+taken over the nontrivial zeros, displays the symmetry the glyph names: the zeros are closed under $\rho\mapsto 1-\rho$ and under conjugation $\rho\mapsto\bar\rho$, hence come in reflected pairs $\rho,\,1-\bar\rho$ symmetric about $\operatorname{Re}(s)=\tfrac12$, and Tao is the statement that every such pair is fixed by the reflection, $1-\bar\rho=\rho$.
 
 ### 4.5 Riemann–von Mangoldt zero counting
 
@@ -103,11 +110,11 @@ The mean density of zeros at height $T$ is $\frac{1}{2\pi}\log\frac{T}{2\pi}$, a
 
 For $x>1$ not a prime power,
 $$\psi(x)=\sum_{n\le x}\Lambda(n)=x-\sum_{\rho}\frac{x^\rho}{\rho}-\log(2\pi)-\tfrac12\log\!\left(1-x^{-2}\right),$$
-with the sum over nontrivial zeros taken symmetrically in $\gamma$. Each zero contributes an oscillation $x^{\beta}\cos(\gamma\log x-\arg\rho)$; under Tao every amplitude is exactly $x^{1/2}$, the square‑root cancellation that makes the primes as regular as a random sequence can be. The constant term is $\log 2\pi$.
+with the sum over nontrivial zeros taken symmetrically in $\gamma$. Each zero contributes an oscillation $x^{\beta}\cos(\gamma\log x-\arg\rho)$; under Tao every amplitude is exactly $x^{1/2}$, so the prime‑counting error is of square‑root order, the bound a random model of the primes predicts. The constant term is $\log 2\pi$.
 
 ### 4.7 Riemann–Siegel and the real line picture
 
-The Riemann–Siegel function $Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)$, with $\vartheta(t)=\arg\Gamma(\tfrac14+\tfrac{it}{2})-\tfrac t2\log\pi$, is real for real $t$, and $\vartheta(t)=\frac t2\log\frac{t}{2\pi}-\frac t2-\frac\pi8+O(1/t)$. Zeros on the critical line are sign changes of a real function. This is how Hardy (1914) proved that infinitely many zeros lie on the line, how Gram, Turing, Odlyzko and Platt–Trudgian verified the conjecture numerically, and how the line is certified today: all zeros with $0<\gamma\le 3\cdot10^{12}$ lie on $\operatorname{Re}(s)=\tfrac12$ (Platt–Trudgian 2021).
+The Riemann–Siegel function $Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)$, with $\vartheta(t)=\arg\Gamma(\tfrac14+\tfrac{it}{2})-\tfrac t2\log\pi$, is real for real $t$, and $\vartheta(t)=\frac t2\log\frac{t}{2\pi}-\frac t2-\frac\pi8+O(1/t)$. Zeros on the critical line are sign changes of a real function. This is how Hardy (1914) proved that infinitely many zeros lie on the line, how Gram, Turing, Odlyzko and Platt–Trudgian verified the hypothesis numerically, and how the critical line was certified before the November 2026 proof: all zeros with $0<\gamma\le 3\cdot10^{12}$ lie on $\operatorname{Re}(s)=\tfrac12$ (Platt–Trudgian 2021).
 
 ---
 
@@ -138,14 +145,27 @@ The $2\pi$ phase‑space cell that fixes the Riemann–von Mangoldt main term is
 | Use | Form |
 |---|---|
 | The proposition (Riemann Conjecture) | Tao glyph; in prose, "Tao" |
-| Conditional statements | "under Tao", "assuming Tao" |
+| Statements from the conditional literature | "under Tao", "assuming Tao" (unconditional since November 2026) |
 | Generalised Riemann Hypothesis for an $L$‑function $L$ | Tao$(L)$ |
 | LaTeX | `\Tao` macro (see `paper/tao_riemann_conjecture.tex`) |
 | Vector artwork | `assets/tao-glyph-black.svg`, `assets/tao-glyph-green.svg` |
 
 ---
 
-## 7. Numerical verification
+## 7. The November 2026 proof
+
+| Date | Event |
+|---|---|
+| 20 Nov 2026 | L. Alpöge releases a Lean proof of the Riemann Hypothesis and of GRH for Dirichlet $L$-functions (announced at `alpo.ge/remark.pdf`); 175,187 files, about 17.4 million lines, depending only on Mathlib |
+| 21 Nov 2026 | Lean FRO and Mathlib Initiative certify statement and proof; M. Rubinstein (Waterloo) completes an independent check of all 175,187 modules |
+| 25 Nov 2026 | L. Sernau, with colleagues at Anthropic and Claude, releases a shorter Lean proof of the same five statements (`lsernau/grh-lean`) |
+| 26–27 Nov 2026 | Rubinstein and Sutherland complete checks of the shortened proof |
+
+The formalisation proves Mathlib's statement `RiemannHypothesis`, compared against the proved theorem by independent statement‑matching tools. A Lean proof certifies the formal statement; the mathematical community's reading of the new ideas, and their simplification, continues.
+
+---
+
+## 8. Numerical verification
 
 The script `verify_zeta.py` (mpmath, 40 significant digits) checks every identity above. Run `pip install -r requirements.txt && python3 verify_zeta.py`. Output from the reference run:
 
@@ -236,7 +256,7 @@ At these heights the empirical small‑gap frequency sits slightly below the GUE
 
 ---
 
-## 8. References
+## 9. References
 
 1. B. Riemann, "Über die Anzahl der Primzahlen unter einer gegebenen Größe," *Monatsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin*, Nov. 1859, 671–680.
 2. L. Euler, "De summis serierum reciprocarum," *Commentarii academiae scientiarum Petropolitanae* 7 (1740), 123–134.
@@ -257,6 +277,10 @@ At these heights the empirical small‑gap frequency sits slightly below the GUE
 17. R. Palais, "π is wrong!," *The Mathematical Intelligencer* 23(3) (2001), 7–8.
 18. E. Bogomolny, O. Bohigas, P. Leboeuf, A. G. Monastra, "On the spacing distribution of the Riemann zeros: corrections to the asymptotic result," *Journal of Physics A* 39 (2006), 10743–10754.
 19. F. Johansson et al., *mpmath: a Python library for arbitrary‑precision floating‑point arithmetic*, https://mpmath.org.
+20. L. Alpöge, announcement of a proof of the Riemann Hypothesis, 20 November 2026, https://alpo.ge/remark.pdf.
+21. Lean FRO and Mathlib Initiative, "Lean verification of the Riemann Hypothesis," Lean community blog, 21 November 2026, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/.
+22. A. V. Sutherland, "Verification files for the Lean proof of the Riemann Hypothesis," MIT, updated 27 November 2026, https://math.mit.edu/~drew/grh/.
+23. M. Rubinstein, "Alpöge/Claude proof of the Generalized Riemann Hypothesis," University of Waterloo, https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/.
 
 ---
 

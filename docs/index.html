@@ -7,14 +7,14 @@
 <meta name="description" content="Tao, the double-barred pi, is the canonical glyph of the Riemann Conjecture: critical-line symmetry, the 2π spectral period, and the prime-counting function π(x) in a single mark.">
 <meta property="og:title" content="TAO — The Canonical Symbol for the Riemann Conjecture">
 <meta property="og:description" content="The double-barred π: critical strip, 2π spectral period and the s ↔ 1−s reflection in one glyph. Monograph, LaTeX macro and mpmath verification suite.">
-<meta property="og:image" content="tao-glyph-green.png">
-<link rel="icon" href="tao-glyph-green.svg" type="image/svg+xml">
+<meta property="og:image" content="https://rwesterneng.github.io/tao-riemann/tao-glyph-green.png">
+<link rel="icon" href="https://rwesterneng.github.io/tao-riemann/tao-glyph-green.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"><\/script>
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
 <style>
 :root{--ink:#39FF14;--dim:#1f8f0b;--bg:#000;--a1:#0d2b0d;--a2:#143d14;--mono:"JetBrains Mono","IBM Plex Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -55,7 +55,7 @@ footer{border-top:1px dashed var(--a2);margin-top:60px;padding-top:16px;font-siz
 </style>
 </head>
 <body>
-<header class="bar"><b>WESTERNENG.ORG // TAO_SPEC_v1.0</b>
+<header class="bar"><b>WESTERNENG.ORG // TAO_SPEC_v1.1</b>
 <nav><a href="#declaration">01</a><a href="#formalism">02</a><a href="#semiotics">03</a><a href="#spectral">04</a><a href="#verification">05</a><a href="#monograph">06</a></nav></header>
 <main class="wrap">
 
@@ -70,11 +70,14 @@ footer{border-top:1px dashed var(--a2);margin-top:60px;padding-top:16px;font-siz
 </section>
 
 <h2 id="declaration">01 // DECLARATION</h2>
-<p>The Riemann Conjecture is the central open problem of analytic number theory. It carries a name, an abbreviation and a vast conditional literature. From this specification forward it carries a symbol: <b>Tao</b>.</p>
+<p>The Riemann Conjecture, classically the Riemann Hypothesis, stood for 167 years as the central problem of analytic number theory. It carries a name, an abbreviation (RH) and a vast literature of results proved conditionally upon it. It now carries a symbol: <b>Tao</b>.</p>
+<h3>Status: from conjecture to theorem</h3>
+<p>On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis, and of the Generalised Riemann Hypothesis for Dirichlet \(L\)-functions, found with Anthropic's Claude and formalised in Lean (<a href="https://alpo.ge/remark.pdf">alpo.ge/remark.pdf</a>). The <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean FRO and Mathlib Initiative</a> certified on 21 November 2026 that both the formal statement and the proof are correct; <a href="https://math.mit.edu/~drew/grh/">Andrew Sutherland (MIT)</a> independently verified the exported proof. On 25 November 2026 Luke Sernau, with colleagues at Anthropic and Claude, released a much shorter Lean proof of the same statements, likewise checked (<a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">M. Rubinstein, Waterloo</a>).</p>
+<p>The Riemann Conjecture is therefore a theorem, and every classical result proved under it now holds unconditionally. Tao is the canonical symbol and unified notation for the theorem and for the completed‑zeta symmetry whose axis it places every nontrivial zero on. The notation records and clarifies the structure; it does not replace the proof.</p></p>
 <div class="def"><b>DEFINITION (Tao).</b> Tao denotes the proposition
 <div class="math">$$\zeta(\rho)=0,\ \ 0<\operatorname{Re}\rho<1\ \Longrightarrow\ \operatorname{Re}\rho=\tfrac12 .$$</div>
 Equivalently: all zeros of the completed function \(\xi(s)\) lie on \(\operatorname{Re}(s)=\tfrac12\); all zeros of the even entire function \(\Xi(t)=\xi(\tfrac12+it)\) are real.</div>
-<p>Conditional theorems are stated <i>under Tao</i>. von Koch (1901): under Tao, \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\), and this error term implies Tao. Schoenfeld (1976): under Tao, \(|\pi(x)-\operatorname{li}(x)|<\frac{1}{8\pi}\sqrt x\log x\) for \(x\ge 2657\).</p>
+<p>Theorems from the conditional literature are stated <i>under Tao</i>; since November 2026 they hold unconditionally. von Koch (1901): under Tao, \(\pi(x)=\operatorname{li}(x)+O(\sqrt x\log x)\), and this error term implies Tao. Schoenfeld (1976): under Tao, \(|\pi(x)-\operatorname{li}(x)|<\frac{1}{8\pi}\sqrt x\log x\) for \(x\ge 2657\).</p>
 <p>The name reads two ways at once: the Way (道), the single path on which the nontrivial zeros travel, and the phonetic echo of \(\tau=2\pi\), the full period the double bar encodes.</p>
 
 <h2 id="formalism">02 // MATHEMATICAL FORMALISM</h2>
@@ -83,7 +86,7 @@ Equivalently: all zeros of the completed function \(\xi(s)\) lie on \(\operatorn
 <p>\(\zeta\) continues meromorphically to \(\mathbb C\) with a single simple pole at \(s=1\). Trivial zeros sit at \(-2,-4,-6,\dots\); the nontrivial zeros \(\rho=\beta+i\gamma\) fill the critical strip \(0<\beta<1\).</p>
 <h3>Mellin transform of the Jacobi theta function</h3>
 <div class="math">$$\pi^{-s/2}\Gamma\!\left(\tfrac s2\right)\zeta(s)=\int_0^\infty\frac{\vartheta(t)-1}{2}\,t^{s/2}\frac{dt}{t},\qquad \vartheta(t)=\sum_{n\in\mathbb Z}e^{-\pi n^2t},\quad \vartheta(1/t)=\sqrt t\,\vartheta(t).$$</div>
-<p>The modular transformation, Poisson summation applied to the self‑dual Gaussian \(e^{-\pi x^2}\) under the \(2\pi\)-normalised Fourier transform \(\hat f(\xi)=\int f(x)e^{-2\pi i x\xi}dx\), delivers continuation and reflection in a single step.</p>
+<p>The modular transformation, Poisson summation applied to the self‑dual Gaussian \(e^{-\pi x^2}\) under the \(2\pi\)-normalised Fourier transform \(\hat f(\xi)=\int_{\mathbb R} f(x)e^{-2\pi i x\xi}\,dx\), delivers continuation and reflection in a single step.</p>
 <h3>Euler's evaluation</h3>
 <div class="math">$$\zeta(2n)=(-1)^{n+1}\frac{B_{2n}}{2\,(2n)!}(2\pi)^{2n},\qquad \zeta(2)=\frac{(2\pi)^2}{24},\quad \zeta(4)=\frac{(2\pi)^4}{1440}.$$</div>
 <h3>Functional equation and completed zeta</h3>
@@ -215,9 +218,9 @@ RESULT: ALL CHECKS PASSED</pre>
 
 <h2 id="monograph">06 // FULL MONOGRAPH &amp; REPOSITORY</h2>
 <div class="grid">
-<div class="card">MONOGRAPH<a href="https://github.com/rwesterneng/tao-riemann/blob/main/PAPER.md">PAPER.md</a><a href="tao_riemann_conjecture.pdf">PDF</a><a href="https://github.com/rwesterneng/tao-riemann/blob/main/paper/tao_riemann_conjecture.tex">LaTeX source</a></div>
+<div class="card">MONOGRAPH<a href="https://github.com/rwesterneng/tao-riemann/blob/main/PAPER.md">PAPER.md</a><a href="https://rwesterneng.github.io/tao-riemann/tao_riemann_conjecture.pdf">PDF</a><a href="https://github.com/rwesterneng/tao-riemann/blob/main/paper/tao_riemann_conjecture.tex">LaTeX source</a></div>
 <div class="card">VERIFICATION<a href="https://github.com/rwesterneng/tao-riemann/blob/main/verify_zeta.py">verify_zeta.py</a><a href="https://github.com/rwesterneng/tao-riemann/blob/main/requirements.txt">requirements.txt</a></div>
-<div class="card">GLYPH<a href="tao-glyph-green.svg" download>green SVG</a><a href="tao-glyph-black.svg" download>black SVG</a><a href="tao-glyph-black.pdf" download>black PDF (LaTeX)</a><a href="tao-glyph-black.png" download>black PNG 2048px</a></div>
+<div class="card">GLYPH<a href="https://rwesterneng.github.io/tao-riemann/tao-glyph-green.svg" download>green SVG</a><a href="https://rwesterneng.github.io/tao-riemann/tao-glyph-black.svg" download>black SVG</a><a href="https://rwesterneng.github.io/tao-riemann/tao-glyph-black.pdf" download>black PDF (LaTeX)</a><a href="https://rwesterneng.github.io/tao-riemann/tao-glyph-black.png" download>black PNG 2048px</a></div>
 <div class="card">REPOSITORY<a href="https://github.com/rwesterneng/tao-riemann">github.com/rwesterneng/tao-riemann</a><a href="https://westerneng.org">westerneng.org</a></div>
 </div>
 <h3>LaTeX macro</h3>
@@ -225,8 +228,8 @@ RESULT: ALL CHECKS PASSED</pre>
 \newcommand{\Tao}{\ensuremath{\vcenter{\hbox{%
   \includegraphics[height=1.75ex]{tao-glyph-black.pdf}}}}}</pre>
 <h3>References</h3>
-<p style="font-size:13px">Riemann, Monatsber. Berlin Akad. (1859) · Euler, Comm. Acad. Sci. Petrop. 7 (1740) · von Mangoldt, Math. Ann. 60 (1905) · von Koch, Acta Math. 24 (1901) · Hardy, C. R. 158 (1914) · Selberg, J. Indian Math. Soc. 20 (1956) · Montgomery, Proc. Sympos. Pure Math. 24 (1973) · Schoenfeld, Math. Comp. 30 (1976) · Bohigas–Giannoni–Schmit, PRL 52 (1984) · Odlyzko, Math. Comp. 48 (1987) · Berry–Keating, SIAM Rev. 41 (1999) · Connes, Selecta Math. 5 (1999) · Keating–Snaith, CMP 214 (2000) · Bogomolny–Bohigas–Leboeuf–Monastra, J. Phys. A 39 (2006) · Platt–Trudgian, BLMS 53 (2021) · Edwards, <i>Riemann's Zeta Function</i> (1974) · Titchmarsh–Heath‑Brown (1986).</p>
-<footer>WESTERNENG.ORG // TAO_SPEC_v1.0 · © 2026 Edward Rudy Westerneng · text &amp; glyph CC BY 4.0 · code MIT<br><span class="prompt">exit 0</span></footer>
+<p style="font-size:13px">Riemann, Monatsber. Berlin Akad. (1859) · Euler, Comm. Acad. Sci. Petrop. 7 (1740) · von Mangoldt, Math. Ann. 60 (1905) · von Koch, Acta Math. 24 (1901) · Hardy, C. R. 158 (1914) · Selberg, J. Indian Math. Soc. 20 (1956) · Montgomery, Proc. Sympos. Pure Math. 24 (1973) · Schoenfeld, Math. Comp. 30 (1976) · Bohigas–Giannoni–Schmit, PRL 52 (1984) · Odlyzko, Math. Comp. 48 (1987) · Berry–Keating, SIAM Rev. 41 (1999) · Connes, Selecta Math. 5 (1999) · Keating–Snaith, CMP 214 (2000) · Bogomolny–Bohigas–Leboeuf–Monastra, J. Phys. A 39 (2006) · Platt–Trudgian, BLMS 53 (2021) · Alpöge, announcement of a proof of the Riemann Hypothesis (20 Nov 2026) · Lean FRO &amp; Mathlib Initiative, "Lean verification of the Riemann Hypothesis" (21 Nov 2026) · Sutherland, MIT verification files (Nov 2026) · Rubinstein, Waterloo verification notes (Nov 2026) · Edwards, <i>Riemann's Zeta Function</i> (1974) · Titchmarsh–Heath‑Brown (1986).</p>
+<footer>WESTERNENG.ORG // TAO_SPEC_v1.1 · © 2026 Edward Rudy Westerneng · text &amp; glyph CC BY 4.0 · code MIT<br><span class="prompt">exit 0</span></footer>
 </main>
 </body>
 </html>

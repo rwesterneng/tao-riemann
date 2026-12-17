@@ -4,7 +4,7 @@
 
 <h1 align="center">TAO — the canonical symbol for the Riemann Conjecture</h1>
 
-<p align="center"><b>Edward Rudy Westerneng</b> · <a href="https://westerneng.org">westerneng.org</a> · <a href="https://rwesterneng.github.io/tao-riemann/">live specification</a> · v1.0, December 2026</p>
+<p align="center"><b>Edward Rudy Westerneng</b> · <a href="https://westerneng.org">westerneng.org</a> · <a href="https://rwesterneng.github.io/tao-riemann/">live specification</a> · v1.1, December 2026</p>
 
 ---
 
@@ -20,6 +20,10 @@ The glyph is built from the structure it names:
 | **Double crossbar** | the full spectral period $2\pi$ that normalises every Fourier, Mellin and Poisson step, and the two directions of the reflection $s\leftrightarrow 1-s$ |
 | **Two pillars** | the boundaries $\operatorname{Re}(s)=0$ and $\operatorname{Re}(s)=1$ of the critical strip, framing the axis $\operatorname{Re}(s)=\tfrac12$ |
 | **Gate (torii) form** | the threshold uniting arithmetic (primes), harmonic analysis (zeros) and spectral physics (Hermitian operators, GUE universality) |
+
+## Status
+
+On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis, and of the Generalised Riemann Hypothesis for Dirichlet $L$-functions, formalised in Lean and found with Claude ([announcement](https://alpo.ge/remark.pdf)). The [Lean FRO and Mathlib Initiative](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) certified the statement and the proof on 21 November 2026, and [Andrew Sutherland (MIT)](https://math.mit.edu/~drew/grh/) independently verified the exported proof. On 25 November 2026 Luke Sernau, with colleagues at Anthropic and Claude, released a shorter Lean proof of the same statements ([checked by M. Rubinstein](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)). The Riemann Conjecture is therefore a theorem. Tao is its canonical symbol and unified notation, recording the critical-line symmetry the theorem establishes; the notation clarifies the structure and does not replace the proof.
 
 ## The theory in $2\pi$ form
 
@@ -58,11 +62,11 @@ Highlights from the reference run (mpmath 1.4.1, 40 digits):
 RESULT: ALL CHECKS PASSED
 ```
 
-51 checks: Euler's evaluation for $n=1,\dots,6$; the functional equation and $\xi(s)=\xi(1-s)$ at eight complex points to relative error below $10^{-39}$; the first 20 zeros on $\operatorname{Re}(s)=\tfrac12$ with $|\zeta(\rho)|<10^{-38}$; Riemann–von Mangoldt at $T=50,\dots,1000$; and GUE level repulsion across the first 1000 zeros. Full output: [PAPER.md §7](PAPER.md#7-numerical-verification).
+51 checks: Euler's evaluation for $n=1,\dots,6$; the functional equation and $\xi(s)=\xi(1-s)$ at eight complex points to relative error below $10^{-39}$; the first 20 zeros on $\operatorname{Re}(s)=\tfrac12$ with $|\zeta(\rho)|<10^{-38}$; Riemann–von Mangoldt at $T=50,\dots,1000$; and GUE level repulsion across the first 1000 zeros. Full output: [PAPER.md §8](PAPER.md#8-numerical-verification).
 
 ## Using the glyph
 
-* In prose: *under Tao*, *assuming Tao*. For an $L$‑function: Tao$(L)$.
+* In prose: *under Tao*, *assuming Tao* (for statements from the conditional literature, now unconditional). For the Generalised Riemann Hypothesis for an $L$‑function $L$: Tao$(L)$.
 * LaTeX: copy `assets/tao-glyph-black.pdf` next to your source and add
 
 ```latex
